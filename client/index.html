@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enigma Line</title>
+  <link rel="stylesheet" href="./style/style.css">
+  <script src="./js/onboarding.js" defer></script>
+  <script src="./js/index.js" defer></script>
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+
+<body>
+  <main class="messenger" aria-label="Enigma Line">
+
+    <!-- ЛЕВАЯ ПАНЕЛЬ -->
+    <nav class="navigation" aria-label="Основная навигация">
+
+      <a class="brand" href="./index.html" aria-label="Enigma Line">
+        <img
+          class="brand-image"
+          src="assets/logo.png"
+          alt=""
+        >
+      </a>
+
+      <button
+          class="nav-button is-active"
+          type="button"
+          aria-label="Сообщения"
+          aria-current="page"
+      >
+        <img class="icon" src="assets/chats.png" alt="">
+      </button>
+
+      <button
+          class="nav-button"
+          type="button"
+          aria-label="Создать диалог"
+      >
+        <img class="icon" src="assets/plus.png" alt="">
+      </button>
+
+      <div class="navigation-bottom">
+        <button
+            class="nav-button"
+            type="button"
+            aria-label="Настройки"
+        >
+          <img class="icon" src="assets/settings.png" alt="">
+        </button>
+
+        <button
+            class="profile"
+            id="my_name"
+            type="button"
+            aria-label="Профиль"
+        >
+          <span class="profile-initials" id="my_initials"></span>
+          <span class="profile-flag" id="my_flag" aria-hidden="true"></span>
+        </button>
+      </div>
+
+    </nav>
+
+    <!-- СПИСОК ДИАЛОГОВ -->
+    <aside class="sidebar" aria-labelledby="chats-title">
+
+      <header class="sidebar-header">
+        <p class="eyebrow">ENIGMA LINE</p>
+
+        <div class="section-heading">
+          <h1 id="chats-title">Сообщения</h1>
+
+          <button
+              class="icon-button new-chat"
+              type="button"
+              aria-label="Новый диалог"
+          >
+            <img class="icon" src="assets/plus.png" alt="">
+          </button>
+        </div>
+
+        <label class="search">
+          <img class="icon search-icon" src="assets/search.png" alt="">
+
+          <input
+              type="search"
+              placeholder="Поиск"
+              aria-label="Поиск по диалогам"
+          >
+        </label>
+      </header>
+
+      <div class="chat-list" id="user_list"></div>
+
+      <footer class="sidebar-footer">
+        Твоё пространство для общения
+      </footer>
+
+    </aside>
+
+    <!-- ОТКРЫТЫЙ ДИАЛОГ -->
+    <section class="conversation" aria-labelledby="conversation-title">
+
+      <header class="conversation-header">
+        <div class="contact">
+          <h2 id="conversation-title">Выберите диалог</h2>
+        </div>
+
+        <button
+            class="icon-button"
+            type="button"
+            aria-label="Меню диалога"
+        >
+          <img class="icon" src="assets/more.png" alt="">
+        </button>
+      </header>
+
+      <div class="messages" id="messages_feed" aria-label="История сообщений" aria-live="polite"></div>
+
+      <div class="composer" role="group" aria-label="Новое сообщение">
+        <button
+            class="icon-button"
+            type="button"
+            aria-label="Прикрепить файл"
+        >
+          <img class="icon" src="assets/attach.png" alt="">
+        </button>
+
+        <textarea
+            id="message_input"
+            rows="1"
+            placeholder="Написать сообщение…"
+            aria-label="Текст сообщения"
+        ></textarea>
+
+        <button
+            class="send-button"
+            id="send_button"
+            type="button"
+            aria-label="Отправить сообщение"
+        >
+          <img class="icon" src="assets/send.png" alt="">
+        </button>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ПЕРВИЧНАЯ НАСТРОЙКА ПРОФИЛЯ -->
+  <div class="onboarding" id="onboarding" hidden>
+    <form
+        class="onboarding-card"
+        id="onboarding_form"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="onboarding-title"
+        aria-describedby="onboarding-hint"
+    >
+      <img class="onboarding-logo" src="assets/logo.png" alt="">
+
+      <h2 class="onboarding-title" id="onboarding-title">Добро пожаловать</h2>
+      <p class="onboarding-hint" id="onboarding-hint">
+        Представься и выбери флаг своей страны
+      </p>
+
+      <label class="onboarding-field">
+        <span class="onboarding-label">Имя</span>
+        <input
+            class="onboarding-input"
+            id="name_input"
+            type="text"
+            maxlength="24"
+            autocomplete="off"
+            placeholder="Например, Алексей"
+        >
+      </label>
+
+      <div class="onboarding-field">
+        <span class="onboarding-label" id="country-label">Флаг страны</span>
+        <div class="flag-grid" id="flag_grid" role="radiogroup" aria-labelledby="country-label"></div>
+      </div>
+
+      <p class="onboarding-error" id="onboarding_error" role="alert" hidden></p>
+
+      <button class="onboarding-submit" id="onboarding_submit" type="submit" disabled>
+        Продолжить
+      </button>
+    </form>
+  </div>
+
+</body>
+</html>
